@@ -1,0 +1,30 @@
+{% extends "store/base.html" %}
+{% block title %}Invoice #{{ invoice.id }}{% endblock %}
+
+{% block content %}
+<div class="header-row">
+  <h1>Invoice #{{ invoice.id }}</h1>
+  <span style="color: var(--muted); font-size: .85rem">
+    {{ invoice.created_at|date:"d/m/Y H:i" }}
+  </span>
+</div>
+
+<div class="card">
+  {% for item in invoice.items.all %}
+  <div class="summary-row">
+    <span>
+      {{ item.product.name }}
+      <span class="badge badge-purple">&times;{{ item.quantity }}</span>
+    </span>
+    <span>&euro;{{ item.subtotal }}</span>
+  </div>
+  {% endfor %}
+
+  <div class="total-line">
+    <span>Total &mdash; {{ invoice.total_quantity }} unit(s)</span>
+    <span>&euro;{{ invoice.total_amount }}</span>
+  </div>
+</div>
+
+<a href="{% url 'invoice_list' %}" class="btn btn-ghost">&larr; Back to invoices</a>
+{% endblock %}

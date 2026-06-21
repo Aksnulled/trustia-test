@@ -1,0 +1,52 @@
+{% extends "store/base.html" %}
+{% block title %}New Invoice{% endblock %}
+
+{% block content %}
+<h1>New Invoice</h1>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+
+    <h2>Select products &amp; quantities</h2>
+
+    <table style="margin-bottom: 1.5rem">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Qty</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+        <tr>
+          <td>{{ product.name }}</td>
+          <td>&euro;{{ product.price }}</td>
+          <td>
+            <input type="number" name="qty_{{ product.id }}"
+                   min="0" value="0" style="width: 90px">
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" class="empty">
+            No products available.
+            <a href="{% url 'product_create' %}" style="color: var(--accent2)">Add one first.</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Create invoice</button>
+      <a href="{% url 'invoice_list' %}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
