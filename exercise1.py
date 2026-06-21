@@ -1,14 +1,6 @@
-# ============================================================
-# Exercice 1 - Trustia Technical Test
-# Affichage de blocs de texte formatés dans le terminal
-# ============================================================
-
-# Largeur max d'un bloc (facile à modifier ici)
+# Largeur max d'un bloc 
 MAX_WIDTH = 100
 
-# -------------------------------------------------------
-# Dictionnaire de toutes les phrases (même celles cachées)
-# -------------------------------------------------------
 sentences = {
     "clean_code":       "Clean code makes maintenance easier",
     "test_often":       "Testing often avoids many errors",
@@ -19,20 +11,12 @@ sentences = {
     "refactoring":      "Refactoring improves understanding",
 }
 
-# -------------------------------------------------------
-# Blocs à afficher : chaque bloc est une liste de clés
-# Les clés absentes de cette liste ne sont pas affichées
-# L'ordre ici définit l'ordre d'affichage
-# -------------------------------------------------------
 blocks = [
     ["clean_code"],
     ["test_often"],
     ["simplicity", "refactoring"],
 ]
 
-# -------------------------------------------------------
-# Fonction d'affichage d'un bloc
-# -------------------------------------------------------
 def print_block(lines: list[str]) -> None:
     separator = "-" * MAX_WIDTH
 
@@ -45,17 +29,11 @@ def print_block(lines: list[str]) -> None:
         print(f"|{text.rjust(inner_width)}|")
     print(separator)
 
-# -------------------------------------------------------
-# Affichage de tous les blocs
-# -------------------------------------------------------
 def display_blocks(blocks: list[list[str]], sentences: dict) -> None:
     for block_keys in blocks:
         lines = [sentences[key] for key in block_keys if key in sentences]
         if lines:
             print_block(lines)
 
-# -------------------------------------------------------
-# Point d'entrée
-# -------------------------------------------------------
 if __name__ == "__main__":
     display_blocks(blocks, sentences)
